@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Cit-E Cycling Portal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body data-bs-spy="scroll" data-bs-target="#navbarNav" data-bs-offset="100" tabindex="0">
+    <!-- Loading Screen -->
+    <div id="loading-screen">
+        <div class="loading-spinner">
+            <i class="fa-solid fa-bicycle"></i>
+        </div>
+        <div class="loading-text">CIT-E CYCLING</div>
+        <div class="loading-bar">
+            <div class="loading-progress"></div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-cycling sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center" href="#">
+                <i class="fa-solid fa-bicycle me-2"></i>
+                <span>Cit-E <span class="text-success">Cycling</span></span>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#stats">Statistics</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#features">Features</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#locations">Race Locations</a>
+                    </li>
+                </ul>
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="searchDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fa-solid fa-magnifying-glass me-1"></i>Search
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="searchDropdown">
+                            <li><a class="dropdown-item" href="search_form.php"><i class="fa-solid fa-user me-2"></i>Search Participant</a></li>
+                            <li><a class="dropdown-item" href="search_form.php"><i class="fa-solid fa-building me-2"></i>Search Club</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="bicycle-track"></div>
+        <i class="fa-solid fa-bicycle bicycle-icon"></i>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section" style="background: linear-gradient(135deg, var(--dark-navy) 0%, var(--gray-900) 100%); position: relative; overflow: hidden;">
+        <div class="hero-parallax" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: url('https://i.pinimg.com/1200x/10/32/40/1032402430d80d0e9741c390fe5360f8.jpg') center/cover; opacity: 1; filter: none;"></div>
+        <div class="container" style="position: relative; z-index: 1;">
+            <div class="row align-items-center min-vh-75">
+                <div class="col-lg-8">
+                    <div class="hero-content" data-aos="fade-right" data-aos-duration="1000">
+                        <span class="badge bg-gradient mb-3" style="background: linear-gradient(135deg, var(--lime-green), var(--electric-blue));">The 2026 Road To Glory</span>
+                        <h1 class="hero-title text-white">Cit-E Cycling Competition</h1>
+                        <p class="hero-subtitle"><b>"More Than Motion. A Way Forward"</b><br> Join the ultimate <b>UK National Cycling Competition</b><br>Track your progress, challenge riders from clubs nationwide, and transform every ride into a step toward the national finals.</p>
+                        <div class="hero-buttons">
+                            <a href="register_form.html" class="btn btn-custom-primary btn-lg me-3" data-aos="fade-up" data-aos-delay="200">
+                                <i class="fa-solid fa-user-plus me-2"></i>Register Now
+                            </a>
+                            <a href="#stats" class="btn btn-custom-outline btn-lg" data-aos="fade-up" data-aos-delay="300">
+                                <i class="fa-solid fa-chart-line me-2"></i>View Stats
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section id="stats" class="section-padding section-light">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title">Competition Statistics</h2>
+                <p class="section-subtitle">Real-time tracking of our cycling community</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="stat-card card-custom p-4 text-center">
+                        <div class="stat-number" data-count="30">0</div>
+                        <div class="stat-label">Participants</div>
+                    </div>
+                </div>
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="stat-card card-custom p-4 text-center">
+                        <div class="stat-number" data-count="4">0</div>
+                        <div class="stat-label">Clubs</div>
+                    </div>
+                </div>
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="stat-card card-custom p-4 text-center">
+                        <div class="stat-number" data-count="0">0</div>
+                        <div class="stat-label">Total KM</div>
+                    </div>
+                </div>
+                <div class="col-md-3" data-aos="fade-up" data-aos-delay="400">
+                    <div class="stat-card card-custom p-4 text-center">
+                        <div class="stat-number" data-count="0">0</div>
+                        <div class="stat-label">Total Watts</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Cit-E Cycling Section -->
+    <section id="about" class="section-padding section-light">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4 mb-lg-0" data-aos="fade-right">
+                    <div class="pe-lg-4">
+                        <span class="badge bg-gradient mb-3" style="background: linear-gradient(135deg, var(--lime-green), var(--electric-blue));">About Us</span>
+                        <h2 class="section-title mb-4">About Cit-E Cycling</h2>
+                        <p class="text-muted mb-4">Cit-E Cycling is a leading cycling event platform dedicated to inspiring riders of all skill levels through exciting competitions across the UK. We bring together passionate cyclists to challenge themselves, achieve new goals, and celebrate the spirit of the sport.</p>
+                        <p class="text-muted mb-4">From beginners to experienced racers, our events offers a welcoming and competitive environment for everyone. Participants can test their abilities, connect with the cycling clubs, and enjoy memorable racing experiences on carefully designed routes.</p>
+                        <div class="row g-3">
+                            <div class="col-6">
+                                <div class="d-flex align-items-center">
+                                    <i class="fa-solid fa-check-circle me-2" style="color: var(--lime-green);"></i>
+                                    <span>Real-time Tracking</span>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="d-flex align-items-center">
+                                    <i class="fa-solid fa-check-circle me-2" style="color: var(--lime-green);"></i>
+                                    <span>Club Rankings</span>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="d-flex align-items-center">
+                                    <i class="fa-solid fa-check-circle me-2" style="color: var(--lime-green);"></i>
+                                    <span>National Finals</span>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="d-flex align-items-center">
+                                    <i class="fa-solid fa-check-circle me-2" style="color: var(--lime-green);"></i>
+                                    <span>Community Support</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6" data-aos="fade-left">
+                    <div class="position-relative">
+                        <img src="https://i.pinimg.com/1200x/cd/2d/15/cd2d155805d7ef0f2b3a7d53892a4496.jpg" alt="Cyclists" class="img-fluid rounded-custom shadow-custom">
+                        <div class="position-absolute bottom-0 end-0 m-4 p-3 bg-white rounded-custom shadow-custom" style="max-width: 200px;">
+                            <div class="d-flex align-items-center">
+                                <i class="fa-solid fa-trophy me-3" style="font-size: 2rem; color: var(--lime-green);"></i>
+                                <div>
+                                    <div class="fw-bold">2026 Season</div>
+                                    <div class="text-muted small">Now Open</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Competition Categories Section -->
+    <section class="section-padding section-light">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <span class="badge bg-gradient mb-3" style="background: linear-gradient(135deg, var(--lime-green), var(--electric-blue));">Categories</span>
+                <h2 class="section-title">Competition Categories</h2>
+                <p class="section-subtitle">Choose your category and compete at your level</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card-custom p-4 text-center h-100">
+                        <div class="mb-3">
+                            <i class="fa-solid fa-medal" style="font-size: 3rem; color: var(--electric-blue);"></i>
+                        </div>
+                        <h3 class="mb-3">Beginner</h3>
+                        <p class="text-muted mb-3">Perfect for newcomers to competitive cycling. Build your skills and confidence.</p>
+                        <ul class="list-unstyled text-start">
+                            <li class="mb-2"><i class="fa-solid fa-check me-2" style="color: var(--lime-green);"></i>Shorter distances (20-30 KM)</li>
+                            <li class="mb-2"><i class="fa-solid fa-check me-2" style="color: var(--lime-green);"></i>Lower power requirements</li>
+                            <li><i class="fa-solid fa-check me-2" style="color: var(--lime-green);"></i>Supportive community</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card-custom p-4 text-center h-100" style="border: 2px solid var(--electric-blue);">
+                        <div class="mb-3">
+                            <i class="fa-solid fa-award" style="font-size: 3rem; color: var(--lime-green);"></i>
+                        </div>
+                        <span class="badge bg-gradient mb-2" style="background: linear-gradient(135deg, var(--lime-green), var(--electric-blue));">Most Popular</span>
+                        <h3 class="mb-3">Intermediate</h3>
+                        <p class="text-muted mb-3">For experienced cyclists looking to challenge themselves.</p>
+                        <ul class="list-unstyled text-start">
+                            <li class="mb-2"><i class="fa-solid fa-check me-2" style="color: var(--lime-green);"></i>Medium distances (40-60 KM)</li>
+                            <li class="mb-2"><i class="fa-solid fa-check me-2" style="color: var(--lime-green);"></i>Moderate power output</li>
+                            <li><i class="fa-solid fa-check me-2" style="color: var(--lime-green);"></i>Competitive rankings</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card-custom p-4 text-center h-100">
+                        <div class="mb-3">
+                            <i class="fa-solid fa-crown" style="font-size: 3rem; color: var(--dark-navy);"></i>
+                        </div>
+                        <h3 class="mb-3">Advanced</h3>
+                        <p class="text-muted mb-3">For elite cyclists ready to compete at the highest level.</p>
+                        <ul class="list-unstyled text-start">
+                            <li class="mb-2"><i class="fa-solid fa-check me-2" style="color: var(--lime-green);"></i>Long distances (70-100 KM)</li>
+                            <li class="mb-2"><i class="fa-solid fa-check me-2" style="color: var(--lime-green);"></i>High power requirements</li>
+                            <li><i class="fa-solid fa-check me-2" style="color: var(--lime-green);"></i>National finals qualification</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section-padding section-dark">
+        <div class="container">
+            <div class="text-center mb-5" data-aos="fade-up">
+                <h2 class="section-title text-white">Competition Features</h2>
+                <p class="section-subtitle text-white-50">Everything you need to excel in the championship</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+                    <div class="card-custom feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-user-check"></i>
+                        </div>
+                        <h3 class="feature-title">Easy Registration</h3>
+                        <p class="feature-description">Register your interest in seconds and join the cycling community.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+                    <div class="card-custom feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <h3 class="feature-title">Performance Tracking</h3>
+                        <p class="feature-description">Track your power output and distance travelled in real-time.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+                    <div class="card-custom feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <h3 class="feature-title">Club Rankings</h3>
+                        <p class="feature-description">Compete with your club and climb the leaderboard.</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
+                    <div class="card-custom feature-card">
+                        <div class="feature-icon">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <h3 class="feature-title">National Finals</h3>
+                        <p class="feature-description">Qualify for the national finals and become a champion.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    </section>
+
+    <!-- Race Locations Section -->
+    <section id="locations" class="section-padding section-light">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Race Locations</h2>
+                <p class="section-subtitle">Explore our championship venues across the country</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-custom location-card animate-fade-in-up">
+                        <div class="location-image">
+                            <img src="https://i.pinimg.com/1200x/13/15/6e/13156ebc9f333fc54cf6b32e21415ef9.jpg" alt="London Circuit" class="img-fluid">
+                            <div class="location-overlay">
+                                <span class="location-badge">Urban Circuit</span>
+                            </div>
+                        </div>
+                        <div class="card-body-custom p-4">
+                            <h3 class="location-title">London Bridge</h3>
+                            <p class="location-description">
+                                <i class="fa-solid fa-location-dot me-2"></i>London, UK
+                            </p>
+                            <p class="text-muted">A high-energy 50km circuit built for cyclists seeking a balance of speed, strategy, and performance with a true test of cycling skill.</p>
+                            <div class="location-stats">
+                                <span class="badge bg-info">50 KM</span>
+                                <span class="badge bg-success">12 Elevation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-custom location-card animate-fade-in-up" style="animation-delay: 0.1s;">
+                        <div class="location-image">
+                            <img src="https://i.pinimg.com/736x/34/c9/78/34c978f5ad05f46f7ead4b211adaf269.jpg" alt="Manchester Route" class="img-fluid">
+                            <div class="location-overlay">
+                                <span class="location-badge">Speed Challenge</span>
+                            </div>
+                        </div>
+                        <div class="card-body-custom p-4">
+                            <h3 class="location-title">Manchester Route</h3>
+                            <p class="location-description">
+                                <i class="fa-solid fa-location-dot me-2"></i>Manchester, UK
+                            </p>
+                            <p class="text-muted">A challenging 65km race route featuring scenic roads, fast stretches and an unforgettable cycling experience.</p>
+                            <div class="location-stats">
+                                <span class="badge bg-info">65 KM</span>
+                                <span class="badge bg-success">25 Elevation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-custom location-card animate-fade-in-up" style="animation-delay: 0.2s;">
+                        <div class="location-image">
+                            <img src="https://i.pinimg.com/736x/d7/c6/49/d7c6495bb0febea8eab13c5f096de0a3.jpg" alt="Birmingham Sprint" class="img-fluid">
+                            <div class="location-overlay">
+                                <span class="location-badge">Sprint Event</span>
+                            </div>
+                        </div>
+                        <div class="card-body-custom p-4">
+                            <h3 class="location-title">Birmingham Sprint</h3>
+                            <p class="location-description">
+                                <i class="fa-solid fa-location-dot me-2"></i>Birmingham, UK
+                            </p>
+                            <p class="text-muted">A fast-paced 45km city sprint circuit testing acceleration and tactical positioning.</p>
+                            <div class="location-stats">
+                                <span class="badge bg-info">45 KM</span>
+                                <span class="badge bg-success">10 Elevation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-custom location-card animate-fade-in-up" style="animation-delay: 0.3s;">
+                        <div class="location-image">
+                            <img src="https://i.pinimg.com/1200x/65/cd/74/65cd749230c093f456b0b0f990b535bf.jpg" alt="Leeds Climb" class="img-fluid">
+                            <div class="location-overlay">
+                                <span class="location-badge">Hill Challenge</span>
+                            </div>
+                        </div>
+                        <div class="card-body-custom p-4">
+                            <h3 class="location-title">Leeds Climb</h3>
+                            <p class="location-description">
+                                <i class="fa-solid fa-location-dot me-2"></i>Leeds, UK
+                            </p>
+                            <p class="text-muted">A demanding 55km hill route that rewards strong climbers and steady pacing.</p>
+                            <div class="location-stats">
+                                <span class="badge bg-info">55 KM</span>
+                                <span class="badge bg-success">35 Elevation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-custom location-card animate-fade-in-up" style="animation-delay: 0.4s;">
+                        <div class="location-image">
+                            <img src="https://i.pinimg.com/736x/01/93/1f/01931fc1954136e6b2785e4f1810945a.jpg" alt="Glasgow Loop" class="img-fluid">
+                            <div class="location-overlay">
+                                <span class="location-badge">Endurance Ride</span>
+                            </div>
+                        </div>
+                        <div class="card-body-custom p-4">
+                            <h3 class="location-title">Glasgow Loop</h3>
+                            <p class="location-description">
+                                <i class="fa-solid fa-location-dot me-2"></i>Glasgow, UK
+                            </p>
+                            <p class="text-muted">A flowing 60km loop through the city centre and along the riverside.</p>
+                            <div class="location-stats">
+                                <span class="badge bg-info">60 KM</span>
+                                <span class="badge bg-success">20 Elevation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-custom location-card animate-fade-in-up" style="animation-delay: 0.5s;">
+                        <div class="location-image">
+                            <img src="https://i.pinimg.com/1200x/0b/b0/81/0bb08197054f2f6d8fe37d1b15a09665.jpg" alt="Bristol Hills" class="img-fluid">
+                            <div class="location-overlay">
+                                <span class="location-badge">Scenic Route</span>
+                            </div>
+                        </div>
+                        <div class="card-body-custom p-4">
+                            <h3 class="location-title">Bristol Hills</h3>
+                            <p class="location-description">
+                                <i class="fa-solid fa-location-dot me-2"></i>Bristol, UK
+                            </p>
+                            <p class="text-muted">A scenic 50km route featuring harbourside views and rolling hills.</p>
+                            <div class="location-stats">
+                                <span class="badge bg-info">50 KM</span>
+                                <span class="badge bg-success">28 Elevation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-custom location-card animate-fade-in-up" style="animation-delay: 0.6s;">
+                        <div class="location-image">
+                            <img src="https://i.pinimg.com/736x/89/07/3a/89073a9d5bdef0d06dc5d6ce9779fd41.jpg" alt="Liverpool Coastal" class="img-fluid">
+                            <div class="location-overlay">
+                                <span class="location-badge">Coastal Ride</span>
+                            </div>
+                        </div>
+                        <div class="card-body-custom p-4">
+                            <h3 class="location-title">Liverpool Coastal</h3>
+                            <p class="location-description">
+                                <i class="fa-solid fa-location-dot me-2"></i>Liverpool, UK
+                            </p>
+                            <p class="text-muted">A 58km coastal route passing the iconic waterfront and docks.</p>
+                            <div class="location-stats">
+                                <span class="badge bg-info">58 KM</span>
+                                <span class="badge bg-success">15 Elevation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-custom location-card animate-fade-in-up" style="animation-delay: 0.7s;">
+                        <div class="location-image">
+                            <img src="https://i.pinimg.com/1200x/59/c6/d1/59c6d1d9a7ece1a10c339a49b2b81a4c.jpg" alt="Cardiff Bay Run" class="img-fluid">
+                            <div class="location-overlay">
+                                <span class="location-badge">Waterfront Race</span>
+                            </div>
+                        </div>
+                        <div class="card-body-custom p-4">
+                            <h3 class="location-title">Cardiff Bay Run</h3>
+                            <p class="location-description">
+                                <i class="fa-solid fa-location-dot me-2"></i>Cardiff, UK
+                            </p>
+                            <p class="text-muted">A fast 52km waterfront course circling the scenic Cardiff Bay.</p>
+                            <div class="location-stats">
+                                <span class="badge bg-info">52 KM</span>
+                                <span class="badge bg-success">12 Elevation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-custom location-card animate-fade-in-up" style="animation-delay: 0.8s;">
+                        <div class="location-image">
+                            <img src="https://i.pinimg.com/736x/8b/29/30/8b293058b6aba4f9fc4dcc9670f1ab92.jpg" alt="Newcastle Quayside" class="img-fluid">
+                            <div class="location-overlay">
+                                <span class="location-badge">Riverside Circuit</span>
+                            </div>
+                        </div>
+                        <div class="card-body-custom p-4">
+                            <h3 class="location-title">Newcastle Quayside</h3>
+                            <p class="location-description">
+                                <i class="fa-solid fa-location-dot me-2"></i>Newcastle, UK
+                            </p>
+                            <p class="text-muted">A 48km quayside route crossing iconic bridges with riverside views.</p>
+                            <div class="location-stats">
+                                <span class="badge bg-info">48 KM</span>
+                                <span class="badge bg-success">18 Elevation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="card-custom location-card animate-fade-in-up" style="animation-delay: 0.9s;">
+                        <div class="location-image">
+                            <img src="https://i.pinimg.com/1200x/d0/51/99/d05199a372c056aa1c8276f79f4094ed.jpg" alt="Edinburgh Challenge" class="img-fluid">
+                            <div class="location-overlay">
+                                <span class="location-badge">Elite Challenge</span>
+                            </div>
+                        </div>
+                        <div class="card-body-custom p-4">
+                            <h3 class="location-title">Edinburgh Challenge</h3>
+                            <p class="location-description">
+                                <i class="fa-solid fa-location-dot me-2"></i>Edinburgh, UK
+                            </p>
+                            <p class="text-muted">A thrilling 80km cycling route showcasing Edinburgh's natural beauty, smooth roads, and rewarding race-day challenges.</p>
+                            <div class="location-stats">
+                                <span class="badge bg-info">80 KM</span>
+                                <span class="badge bg-success">40 Elevation</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call To Action Section -->
+    <section class="section-padding bg-gradient-primary">
+        <div class="container">
+            <div class="row justify-content-center text-center">
+                <div class="col-lg-8">
+                    <h2 class="text-white mb-4">Ready to Start Your Journey?</h2>
+                    <p class="text-white-50 mb-4">Join hundreds of cyclists competing in the Cit-E Cycling Championship.</p>
+                    <a href="register_form.html" class="btn btn-custom-secondary btn-lg">
+                        <i class="fa-solid fa-bolt me-2"></i>Register Your Interest
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-section">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4 mb-4 mb-lg-0">
+                    <div class="footer-brand">
+                        <i class="fa-solid fa-bicycle me-2"></i>Cit-E Cycling
+                    </div>
+                    <p class="footer-description">The premier cycling competition platform bringing together cyclists from across the UK.</p>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h5 class="footer-title">Quick Links</h5>
+                    <ul class="footer-links">
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#stats">Statistics</a></li>
+                        <li><a href="#locations">Locations</a></li>
+                        <li><a href="register_form.html">Register</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-4 mb-4 mb-md-0">
+                    <h5 class="footer-title">Resources</h5>
+                    <ul class="footer-links">
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Rules</a></li>
+                        <li><a href="#">Guidelines</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-4">
+                    <h5 class="footer-title">Contact</h5>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fa-solid fa-envelope me-2"></i>
+                            <a href="mailto:info@citecycling.com">info@citecycling.com</a>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-phone me-2"></i>
+                            <a href="tel:+44123456789">+44 123 456 789</a>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-location-dot me-2"></i>
+                            <span>London, UK</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="footer-divider">
+            <div class="row align-items-center">
+                <div class="col-md-6 text-center text-md-start">
+                    <p class="footer-copyright">&copy; 2026 Cit-E Cycling Competition. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-center text-md-end">
+                    <a href="admin_login.html" class="footer-admin-link">
+                        <i class="fa-solid fa-right-to-bracket me-1"></i>Admin Login
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Hide loading screen when page loads
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loading-screen').classList.add('hidden');
+            }, 1500);
+        });
+
+        // Initialize AOS
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true,
+            offset: 100
+        });
+
+        // Counter Animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            const speed = 200;
+
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-count');
+                const count = +counter.innerText;
+                const inc = target / speed;
+
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + inc);
+                    setTimeout(() => animateCounters(), 1);
+                } else {
+                    counter.innerText = target;
+                }
+            });
+        }
+
+        // Trigger counter animation when stats section is in view
+        const statsSection = document.getElementById('stats');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        observer.observe(statsSection);
+    </script>
+</body>
+</html>

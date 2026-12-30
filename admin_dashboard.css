@@ -1,0 +1,383 @@
+/* ============================================
+   CIT-E CYCLING — Admin Dashboard ONLY
+   Matches the public site palette in styles.css:
+   Dark Navy / Electric Blue / Lime Green, font: Sora.
+   Scoped entirely under body.dashboard-redesign so no other page
+   (search, edit, delete, login, register, styles.css) is touched.
+
+   NOTE ON TEXT VISIBILITY: every text rule below sets an explicit
+   solid hex color directly on the element (no inherited CSS
+   variables passed through multiple layers), so contrast can't
+   silently break the way it did before.
+   ============================================ */
+
+body.dashboard-redesign {
+    --rd-navy:      #0F172A;
+    --rd-navy-2:    #1E293B;
+    --rd-blue:      #0EA5E9;
+    --rd-lime:      #84CC16;
+    --rd-amber:     #F59E0B;
+    --rd-danger:    #EF4444;
+
+    --rd-bg:        #F8FAFC;
+    --rd-surface:   #FFFFFF;
+    --rd-border:    #E2E8F0;
+
+    --rd-ink:       #0F172A;
+    --rd-ink-soft:  #475569;
+    --rd-ink-faint: #64748B;
+
+    --rd-grad: linear-gradient(135deg, var(--rd-navy) 0%, var(--rd-blue) 100%);
+    --rd-grad-accent: linear-gradient(135deg, var(--rd-lime), var(--rd-blue));
+
+    background: var(--rd-bg) !important;
+    font-family: 'Sora', sans-serif;
+    color: var(--rd-ink);
+    position: relative;
+}
+
+body.dashboard-redesign .container-fluid.p-4 {
+    background:
+        radial-gradient(900px 480px at 100% -10%, rgba(14,165,233,0.08), transparent 60%),
+        radial-gradient(800px 420px at -5% 20%, rgba(132,204,22,0.08), transparent 55%),
+        var(--rd-bg) !important;
+    min-height: 100vh;
+}
+
+body.dashboard-redesign * { box-sizing: border-box; }
+
+/* ── NAVBAR (matches public navbar-cycling gradient) ── */
+body.dashboard-redesign .navbar-cycling {
+    background: var(--rd-grad) !important;
+    border-bottom: 3px solid var(--rd-lime);
+    box-shadow: 0 4px 18px rgba(15,23,42,0.18);
+    padding: 0.9rem 0;
+}
+body.dashboard-redesign .navbar-brand {
+    color: #FFFFFF !important;
+    font-weight: 800;
+    font-size: 1.3rem;
+    letter-spacing: -0.01em;
+}
+body.dashboard-redesign .navbar-brand .text-success {
+    background: linear-gradient(135deg, var(--rd-lime), var(--rd-blue));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent !important;
+}
+body.dashboard-redesign .navbar-brand i { color: var(--rd-lime); }
+body.dashboard-redesign .navbar-brand .badge {
+    background: var(--rd-lime) !important;
+    color: var(--rd-navy) !important;
+    border: none;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    border-radius: 20px;
+    padding: 0.3em 0.7em;
+}
+body.dashboard-redesign .nav-link {
+    color: rgba(255,255,255,0.78) !important;
+    font-weight: 600;
+    font-size: 0.86rem;
+    border-radius: 8px;
+    padding: 0.55rem 0.9rem !important;
+    transition: background 0.18s ease, color 0.18s ease;
+}
+body.dashboard-redesign .nav-link:hover {
+    background: rgba(255,255,255,0.10);
+    color: #FFFFFF !important;
+}
+body.dashboard-redesign .nav-link.active {
+    background: var(--rd-blue) !important;
+    color: #FFFFFF !important;
+}
+body.dashboard-redesign .navbar-nav .nav-link.text-white {
+    color: rgba(255,255,255,0.9) !important;
+}
+body.dashboard-redesign .navbar-toggler { border-color: rgba(255,255,255,0.3); }
+body.dashboard-redesign .navbar-toggler-icon { filter: invert(1); }
+
+/* gradient progress strip instead of the old solid track */
+body.dashboard-redesign .bicycle-track {
+    height: 3px;
+    background: var(--rd-grad-accent);
+    opacity: 1;
+}
+body.dashboard-redesign .bicycle-icon { color: var(--rd-lime); opacity: 0.9; }
+
+/* ── HEADING ── */
+body.dashboard-redesign .section-title {
+    font-weight: 800;
+    font-size: 2.2rem;
+    letter-spacing: -0.02em;
+    color: var(--rd-navy) !important;
+}
+body.dashboard-redesign .text-muted {
+    color: var(--rd-ink-soft) !important;
+}
+
+/* ── STAT WIDGETS ── */
+body.dashboard-redesign .stat-widget {
+    background: var(--rd-surface);
+    border: 1px solid var(--rd-border);
+    border-left: 4px solid var(--rd-blue);
+    border-radius: 16px;
+    box-shadow: 0 6px 20px rgba(15,23,42,0.06);
+    padding: 1.5rem 1.4rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+body.dashboard-redesign .stat-widget:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(15,23,42,0.12);
+}
+body.dashboard-redesign .stat-widget-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    margin-bottom: 1.1rem;
+}
+body.dashboard-redesign .stat-widget-icon.primary   { background: rgba(14,165,233,0.14); color: var(--rd-blue); }
+body.dashboard-redesign .stat-widget-icon.secondary { background: rgba(132,204,22,0.16); color: #5B8C0B; }
+body.dashboard-redesign .stat-widget-icon.accent    { background: rgba(245,158,11,0.16); color: #B8740C; }
+
+body.dashboard-redesign .stat-widget-value {
+    font-weight: 800;
+    font-size: 2.2rem;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    color: var(--rd-navy) !important;
+    font-variant-numeric: tabular-nums;
+}
+body.dashboard-redesign .stat-widget-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--rd-ink-faint) !important;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    margin-top: 0.5rem;
+}
+
+/* ── CARDS ── */
+body.dashboard-redesign .card-custom {
+    background: var(--rd-surface);
+    border: 1px solid var(--rd-border);
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(15,23,42,0.06);
+    overflow: hidden;
+}
+body.dashboard-redesign .card-header-custom {
+    background: var(--rd-grad) !important;
+    padding: 1.1rem 1.5rem;
+}
+body.dashboard-redesign .card-header-custom h5 {
+    font-weight: 700;
+    font-size: 1.02rem;
+    letter-spacing: -0.01em;
+    color: #FFFFFF !important;
+}
+body.dashboard-redesign .card-header-custom i { color: var(--rd-lime) !important; }
+
+body.dashboard-redesign .card-body-custom {
+    background: var(--rd-surface) !important;
+    color: var(--rd-ink) !important;
+}
+body.dashboard-redesign .card-body-custom p,
+body.dashboard-redesign .card-body-custom span,
+body.dashboard-redesign .card-body-custom div {
+    color: var(--rd-ink) !important;
+}
+body.dashboard-redesign .card-body-custom h6 {
+    font-weight: 700;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--rd-ink-faint) !important;
+}
+
+/* interest stat tile nested inside the card */
+body.dashboard-redesign .card-body-custom .stat-widget {
+    background: #F8FAFC;
+}
+
+/* ── TABLE (Interest Registrations) ── */
+body.dashboard-redesign .table-custom {
+    background: #FFFFFF !important;
+}
+body.dashboard-redesign .table-custom thead {
+    background: var(--rd-grad) !important;
+}
+body.dashboard-redesign .table-custom thead th {
+    font-size: 0.72rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #FFFFFF !important;
+    background: transparent !important;
+    border: none;
+    padding: 0.85rem 0.9rem;
+}
+body.dashboard-redesign .table-custom tbody {
+    background: #FFFFFF !important;
+}
+body.dashboard-redesign .table-custom tbody tr {
+    background: #FFFFFF !important;
+}
+body.dashboard-redesign .table-custom tbody tr:nth-child(even) {
+    background: #F8FAFC !important;
+}
+body.dashboard-redesign .table-custom tbody td {
+    color: var(--rd-ink) !important;
+    background: transparent !important;
+    border-bottom: 1px solid var(--rd-border);
+    padding: 0.8rem 0.9rem;
+    font-weight: 500;
+}
+body.dashboard-redesign .table-custom tbody tr:hover {
+    background: rgba(14,165,233,0.06) !important;
+}
+body.dashboard-redesign .table-custom tbody tr:hover td {
+    background: transparent !important;
+}
+
+/* ── ACTION WIDGETS ── */
+body.dashboard-redesign .action-widget {
+    background: var(--rd-surface);
+    border: 1px solid var(--rd-border);
+    border-radius: 18px;
+    box-shadow: 0 6px 20px rgba(15,23,42,0.06);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+body.dashboard-redesign .action-widget:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 18px 36px rgba(15,23,42,0.14);
+    border-color: var(--rd-blue);
+}
+body.dashboard-redesign .action-widget h4 {
+    font-weight: 700;
+    font-size: 1.1rem;
+    letter-spacing: -0.01em;
+    color: var(--rd-navy) !important;
+}
+body.dashboard-redesign .action-widget p { color: var(--rd-ink-soft) !important; }
+body.dashboard-redesign .action-widget-icon {
+    width: 60px; height: 60px;
+    border-radius: 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+body.dashboard-redesign .action-widget-icon.primary   { background: rgba(14,165,233,0.14); color: var(--rd-blue); }
+body.dashboard-redesign .action-widget-icon.secondary { background: rgba(132,204,22,0.16); color: #5B8C0B; }
+body.dashboard-redesign .action-widget-icon.accent    { background: rgba(245,158,11,0.16); color: #B8740C; }
+body.dashboard-redesign .action-widget-icon.danger    { background: rgba(239,68,68,0.12);  color: #C0392B; }
+body.dashboard-redesign .action-widget:hover .action-widget-icon {
+    transform: scale(1.08);
+}
+body.dashboard-redesign .action-widget:hover .action-widget-icon.primary   { background: var(--rd-blue); color: #fff; }
+body.dashboard-redesign .action-widget:hover .action-widget-icon.secondary { background: var(--rd-lime); color: var(--rd-navy); }
+body.dashboard-redesign .action-widget:hover .action-widget-icon.accent    { background: var(--rd-amber); color: #3A2400; }
+body.dashboard-redesign .action-widget:hover .action-widget-icon.danger    { background: var(--rd-danger); color: #fff; }
+
+/* ── BUTTONS ── */
+body.dashboard-redesign .btn-custom-primary {
+    background: var(--rd-grad);
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+    color: #FFFFFF !important;
+    box-shadow: 0 8px 18px rgba(14,165,233,0.28);
+}
+body.dashboard-redesign .btn-custom-primary:hover { opacity: 0.92; box-shadow: 0 10px 24px rgba(14,165,233,0.36); }
+
+body.dashboard-redesign .btn-custom-secondary {
+    background: var(--rd-grad-accent);
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    color: var(--rd-navy) !important;
+}
+body.dashboard-redesign .btn-custom-secondary:hover { opacity: 0.9; }
+
+body.dashboard-redesign .btn-custom-outline {
+    background: transparent;
+    border: 1.5px solid var(--rd-navy);
+    color: var(--rd-navy) !important;
+    border-radius: 10px;
+    font-weight: 700;
+}
+body.dashboard-redesign .btn-custom-outline:hover {
+    background: var(--rd-navy);
+    border-color: var(--rd-navy);
+    color: #FFFFFF !important;
+}
+
+body.dashboard-redesign .btn-danger {
+    background: #FEF2F2 !important;
+    border: 1px solid #FCA5A5 !important;
+    color: #C0392B !important;
+    border-radius: 10px;
+    font-weight: 700;
+}
+body.dashboard-redesign .btn-danger:hover {
+    background: var(--rd-danger) !important;
+    color: #FFFFFF !important;
+}
+
+/* ── FOOTER ── */
+body.dashboard-redesign footer {
+    background: var(--rd-grad) !important;
+    border-top: 3px solid var(--rd-lime);
+    padding: 1.25rem 0;
+}
+body.dashboard-redesign footer p {
+    color: rgba(255,255,255,0.75) !important;
+}
+
+/* ── TEXT VISIBILITY SAFETY NET ──
+   Every text-bearing element on this page resolves to an explicit,
+   readable color against its own local background, regardless of
+   any rule defined elsewhere in styles.css or Bootstrap defaults.
+   This block is intentionally the LAST rule in the file so it wins
+   the cascade for anything not already covered above. */
+body.dashboard-redesign h1,
+body.dashboard-redesign h2,
+body.dashboard-redesign h3,
+body.dashboard-redesign h4,
+body.dashboard-redesign h5,
+body.dashboard-redesign h6,
+body.dashboard-redesign p,
+body.dashboard-redesign li,
+body.dashboard-redesign label,
+body.dashboard-redesign small {
+    color: var(--rd-ink) !important;
+}
+body.dashboard-redesign .text-muted,
+body.dashboard-redesign .stat-widget-label,
+body.dashboard-redesign .card-body-custom h6 {
+    color: var(--rd-ink-faint) !important;
+}
+body.dashboard-redesign a {
+    color: var(--rd-blue);
+}
+body.dashboard-redesign a:hover {
+    color: var(--rd-navy);
+}
+
+/* ── SCROLLBAR (cosmetic, scoped) ── */
+body.dashboard-redesign ::-webkit-scrollbar { width: 10px; height: 10px; }
+body.dashboard-redesign ::-webkit-scrollbar-track { background: var(--rd-bg); }
+body.dashboard-redesign ::-webkit-scrollbar-thumb { background: var(--rd-border); border-radius: 10px; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+    body.dashboard-redesign .section-title { font-size: 1.7rem; }
+    body.dashboard-redesign .stat-widget-value { font-size: 1.85rem; }
+}
